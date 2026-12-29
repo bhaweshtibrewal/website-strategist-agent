@@ -1,0 +1,12 @@
+{
+  "name": "website-strategist-agent",
+  "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped. Use it before a homepage, redesign, site map, feature or audience pages or comparison pages.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/website-strategist-agent",
+  "repository": "https://github.com/bhaweshtibrewal/website-strategist-agent",
+  "license": "Apache-2.0",
+  "keywords": ["marketing", "agent skill", "xtarvrse"]
+}

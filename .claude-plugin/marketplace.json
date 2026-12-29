@@ -1,0 +1,14 @@
+{
+  "name": "website-strategist-agent",
+  "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped. Use it before a homepage, redesign, site map, feature or audience pages or comparison pages.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "website-strategist-agent",
+      "source": "./",
+      "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped. Use it before a homepage, redesign, site map, feature or audience pages or comparison pages."
+    }
+  ]
+}

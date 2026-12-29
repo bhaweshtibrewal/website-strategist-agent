@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Website Strategist Agent: Plans a website before anyone designs it">
+<rect width="1280" height="640" fill="#0B0D10"/>
+<text x="80" y="90" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF">Xtarvrse Skills</text>
+<text x="1200" y="90" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="22" fill="#8B94A1">github.com/bhaweshtibrewal/website-strategist-agent</text>
+<text x="80" y="297" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="77" font-weight="700" letter-spacing="-1.9" fill="#FFFFFF">Website Strategist Agent</text>
+<text x="80" y="356" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#C9CED6">Plans a website before anyone designs it</text>
+<rect x="80.5" y="495.5" width="929" height="65" rx="14" fill="#15181D" stroke="#2A2F37"/>
+<text x="110" y="536" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="25" fill="#FFFFFF"><tspan fill="#8B94A1">$ </tspan>npx skills add bhaweshtibrewal/website-strategist-agent</text>
+</svg>
