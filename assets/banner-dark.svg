@@ -124,27 +124,27 @@
 <line x1="1172.6" y1="138.3" x2="1117.7" y2="167.6" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1223.4" y1="124.2" x2="1172.6" y2="138.3" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1223.4" y1="124.2" x2="1117.7" y2="167.6" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="878.8" cy="60.8" r="20" fill="url(#halo)"/>
+<circle cx="878.8" cy="60.8" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="878.8" cy="60.8" r="4.2" fill="#E8B25B"/>
-<circle cx="878.8" cy="60.8" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="703.6" cy="192.3" r="20" fill="url(#halo)"/>
+<circle cx="878.8" cy="60.8" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="703.6" cy="192.3" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="703.6" cy="192.3" r="4.2" fill="#E8B25B"/>
-<circle cx="703.6" cy="192.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1224.9" cy="296.5" r="20" fill="url(#halo)"/>
+<circle cx="703.6" cy="192.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1224.9" cy="296.5" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1224.9" cy="296.5" r="4.2" fill="#E8B25B"/>
-<circle cx="1224.9" cy="296.5" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1027.9" cy="51.7" r="20" fill="url(#halo)"/>
+<circle cx="1224.9" cy="296.5" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1027.9" cy="51.7" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1027.9" cy="51.7" r="4.2" fill="#E8B25B"/>
-<circle cx="1027.9" cy="51.7" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1117.7" cy="167.6" r="20" fill="url(#halo)"/>
+<circle cx="1027.9" cy="51.7" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1117.7" cy="167.6" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1117.7" cy="167.6" r="4.2" fill="#E8B25B"/>
-<circle cx="1117.7" cy="167.6" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1172.6" cy="138.3" r="20" fill="url(#halo)"/>
+<circle cx="1117.7" cy="167.6" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1172.6" cy="138.3" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1172.6" cy="138.3" r="4.2" fill="#E8B25B"/>
-<circle cx="1172.6" cy="138.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1223.4" cy="124.2" r="20" fill="url(#halo)"/>
+<circle cx="1172.6" cy="138.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1223.4" cy="124.2" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1223.4" cy="124.2" r="4.2" fill="#E8B25B"/>
-<circle cx="1223.4" cy="124.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
+<circle cx="1223.4" cy="124.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
 <circle cx="1010.8" cy="328.5" r="0.5" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="681.8" cy="340.7" r="0.9" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="731.0" cy="207.3" r="0.8" fill="#7C776E" fill-opacity=".5"/>
@@ -208,9 +208,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#2A2A31"/>
-<rect x="56" y="52" width="305" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="56" y="52" width="431" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="73" cy="67" r="4.5" fill="#E8B25B"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  MARKETING</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  MARKETING</text>
 <text x="53" y="187" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.6" fill="#F6F3EC">Website Strategist Agent</text>
 <text x="56" y="233" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#B9B4AA">Plans a website before anyone designs it</text>
 <rect x="56.5" y="303.5" width="594" height="41" rx="20" fill="#15151A" stroke="#2A2A31"/>
