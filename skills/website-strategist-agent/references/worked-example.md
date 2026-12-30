@@ -70,7 +70,7 @@ Plan excerpt (`plan.json`):
      "title": "Notewell vs Jotbox - Which note app fits your lecture notes? | An in-depth comparison",
      "next_step": "Try it on a sample lecture",
      "cells": [
-       {"row": "Offline mode", "us": "Coming", "them": "Yes",
+       {"row": "Offline mode", "us": "No", "them": "Yes",
         "source": "https://example.com/jotbox/features", "read": "2026-03-02"},
        {"row": "Study sheets from audio", "us": "Yes", "them": "Not stated"}
      ]}
