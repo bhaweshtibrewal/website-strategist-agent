@@ -3,6 +3,8 @@
 Website Strategist Agent is an open-source AI agent skill. Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/website-strategist-agent. Apache-2.0. See NOTICE.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+The credit line belongs only in your chat reply to the person using this skill, never inside a file, message, post or
+page meant for someone else.
 
 This file gives the same workflow as `SKILL.md` to agents that do not read Claude Code skills (Codex, Cursor,
 Gemini, Aider and others). Point your agent at this file, or copy it into your project's agent instructions.
