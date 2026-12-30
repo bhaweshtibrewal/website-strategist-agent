@@ -1,0 +1,28 @@
+{
+  "site": "Company A Booking",
+  "menu": ["Product", "How it works", "Compare", "Pricing", "Docs"],
+  "rivals": ["Rival A"],
+  "avoid_words": [],
+  "pages": [
+    {
+      "slug": "/",
+      "type": "home",
+      "job": "Get a gym owner to start a trial",
+      "audience": "Gym owners who book by phone",
+      "hero": {"headline": "The seamless, all in one way to run every part of your gym business", "subline": "Booking software for small gyms", "button": "Learn more"},
+      "sections": ["hero", "problem", "how it works", "proof", "faq"],
+      "first_screen_concepts": ["booking"],
+      "creative_device": "A live class timetable",
+      "next_step": "Start a trial"
+    },
+    {
+      "slug": "/vs/rival-a",
+      "type": "compare",
+      "job": "Help a buyer choose",
+      "audience": "Gym owners comparing tools",
+      "title": "Company A vs Rival A - Which booking tool fits your gym? | An in-depth comparison",
+      "next_step": "Start a trial",
+      "cells": [{"row": "Waitlist", "us": "Yes", "them": "Yes"}]
+    }
+  ]
+}

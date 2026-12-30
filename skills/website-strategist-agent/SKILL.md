@@ -1,13 +1,13 @@
 ---
 name: website-strategist-agent
 description: >-
-  Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped. Use it before a homepage, redesign, site map, feature or audience pages or comparison pages.
+  Use when a site needs a plan before it is built: a homepage redesign, research on how products in your category present themselves, an audit because visitors cannot tell what you do, comparison pages against your main rivals, a site map and build spec for a new product site or a check after launch that the site is simple on top and deep underneath. Writes the positioning lines, the page plan and the spec the builders work from, then checks the plan for long headlines, vague buttons, hype words and comparison claims with no source. Not for final marketing claims (use product-marketing-manager-agent) or building the pages (use website-frontend-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/website-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Website Strategist Agent
@@ -224,8 +224,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `website-strategist-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/website-strategist-agent and opens a pull request that adds the
-  text to `skills/website-strategist-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/website-strategist-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
