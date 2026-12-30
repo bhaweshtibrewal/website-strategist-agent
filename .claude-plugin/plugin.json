@@ -1,7 +1,7 @@
 {
   "name": "website-strategist-agent",
   "description": "Use when a site needs a plan before it is built: a homepage redesign, research on how products in your category present themselves, an audit because visitors cannot tell what you do, comparison pages against your main rivals, a site map and build spec for a new product site or a check after launch that the site is simple on top and deep underneath. Writes the positioning lines, the page plan and the spec the builders work from, then checks the plan for long headlines, vague buttons, hype words and comparison claims with no source. Not for final marketing claims (use product-marketing-manager-agent) or building the pages (use website-frontend-engineer-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

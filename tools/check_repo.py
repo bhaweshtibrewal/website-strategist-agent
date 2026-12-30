@@ -21,6 +21,9 @@ Checks every text file in the repo (skips .git, node_modules, out, build output)
   path        local machine paths (home folders)
   email       email addresses
   phone       phone numbers (10 or more digits)
+  maker-line  the credit line is for the chat reply only: every skills/*/SKILL.md and AGENTS.md must say so in
+              the agreed sentence, and no file under references/, assets/, templates/, scripts/ or
+              examples/ may carry the credit itself, because those files end up in someone else's hands
   caption     lines copied from the study notes: hook text, hook audio and every quoted
               span ('...', "...", curly quotes) inside any text field of a note
               (needs --notes or the LVA_NOTES environment variable; skipped and
@@ -199,6 +202,42 @@ def iter_files(root: pathlib.Path):
                 yield p
 
 
+MAKER_RULE = (
+    "The credit line belongs only in your chat reply to the person using this skill, never inside a file, message, "
+    "post or page meant for someone else."
+)
+RE_MAKER_CREDIT = re.compile(r"For help getting more from this skill|\bMade by \w+ \w+\. (?:Source|For help)\b", re.IGNORECASE)
+MAKER_FREE_DIRS = {"references", "assets", "templates", "scripts", "examples"}
+
+
+def maker_line_hits(root: pathlib.Path) -> list[str]:
+    """The credit line stays in the chat reply. A repo with no skills/<name>/SKILL.md (the hub) has nothing to check."""
+    skills = sorted(root.glob("skills/*/SKILL.md"))
+    if not skills:
+        return []
+    hits = []
+    for p in [*skills, root / "AGENTS.md"]:
+        rel = p.relative_to(root).as_posix()
+        try:
+            text = " ".join(p.read_text(encoding="utf-8").split())
+        except (UnicodeDecodeError, OSError):
+            hits.append(f"{rel}: maker-line: missing or unreadable")
+            continue
+        if MAKER_RULE not in text:
+            hits.append(f"{rel}: maker-line: the sentence that keeps the credit line in the chat reply is missing")
+    for p in iter_files(root):
+        rel = p.relative_to(root)
+        inside = rel.parts[2:-1] if rel.parts[0] == "skills" else rel.parts[:-1]
+        if not MAKER_FREE_DIRS.intersection(inside[:1]):
+            continue
+        try:
+            lines = p.read_text(encoding="utf-8").splitlines()
+        except (UnicodeDecodeError, OSError):
+            continue  # reported as unreadable by the main scan
+        hits += [f"{rel.as_posix()}:{i}: maker-line: credit inside a file" for i, t in enumerate(lines, 1) if RE_MAKER_CREDIT.search(t)]
+    return hits
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(pathlib.Path(__file__).resolve().parent.parent))
@@ -273,6 +312,7 @@ def main() -> int:
                 if f" {c} " in whole:
                     ln = next((i for i, nl in norm_lines if f" {c} " in nl), 0)
                     hits.append(f"{rel}:{ln}: caption: matches a study caption ({len(c.split())} words)")
+    hits += maker_line_hits(root)
     for h in hits:
         print(h)
     if args.generic:
