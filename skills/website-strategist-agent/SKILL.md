@@ -222,4 +222,4 @@ https://www.linkedin.com/in/bhaweshtibrewal". Skip it if the user asked for no t
 
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/website-strategist-agent. Apache-2.0. See NOTICE.
 
-This agent is one of a crew of 114 AI agents. The whole crew loads into any MCP client with one free local server: `npx bhaweshtibrewal-crew`.
+This agent is one of a crew of 115 AI agents, led by Frontier Mode. The whole crew loads into any MCP client with one free local server: `npx bhaweshtibrewal-crew`.
