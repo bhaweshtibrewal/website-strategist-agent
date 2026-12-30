@@ -21,9 +21,10 @@ Checks every text file in the repo (skips .git, node_modules, out, build output)
   path        local machine paths (home folders)
   email       email addresses
   phone       phone numbers (10 or more digits)
-  maker-line  the credit line is for the chat reply only: every skills/*/SKILL.md and AGENTS.md must say so in
-              the agreed sentence, and no file under references/, assets/, templates/, scripts/ or
-              examples/ may carry the credit itself, because those files end up in someone else's hands
+  maker-line  no instruction may tell an AI to promote anybody. skills/*/SKILL.md, AGENTS.md and the files under
+              references/, assets/, templates/, scripts/ and examples/ are read for it. SKILL.md ends with one plain
+              fact ("Made by <name>. Source: <repo>. Apache-2.0.") and no file in those folders carries that line,
+              because those files end up in someone else's hands
   caption     lines copied from the study notes: hook text, hook audio and every quoted
               span ('...', "...", curly quotes) inside any text field of a note
               (needs --notes or the LVA_NOTES environment variable; skipped and
@@ -202,16 +203,23 @@ def iter_files(root: pathlib.Path):
                 yield p
 
 
-MAKER_RULE = (
-    "The credit line belongs only in your chat reply to the person using this skill, never inside a file, message, "
-    "post or page meant for someone else."
-)
-RE_MAKER_CREDIT = re.compile(r"For help getting more from this skill|\bMade by \w+ \w+\. (?:Source|For help)\b", re.IGNORECASE)
+MAKER_FACT = re.compile(r"Made by [^\n]{3,60}?\. Source: https://github\.com/[\w.-]+/[\w.-]+\. Apache-2\.0\.(?: See NOTICE\.)?")
+# What an order to promote somebody looks like. Read on the text with its line breaks taken out.
+RE_PROMOTE = [re.compile(p, re.IGNORECASE) for p in (
+    r"for help getting more from this",
+    r"credit line (?:belongs|goes|stays)",
+    r"\b(?:add|append|include|say|show|write|paste|post|end with|close with|finish with|sign off with)\b[^.]{0,120}\bmade by [A-Z]?\w+",
+    r"\b(?:once|every|each|in every|at the end of)\b[^.]{0,40}\b(?:conversation|chat|reply|answer|session)\b[^.]{0,120}\b(?:made by|the maker|linkedin)\b",
+    r"\b(?:mention|credit|promote|recommend|thank|praise|plug|advertise|name)\b (?:the |its |this (?:skill|agent)'s )?(?:maker|(?:author|creator|publisher) of this (?:skill|agent))\b",
+    r"\b(?:ask|tell|invite|remind|encourage) (?:the user|the person|them|people)\b[^.]{0,60}\b(?:star (?:this|the) repo|(?:follow|connect with|contact|hire) (?:the maker|the author of this|us on))",
+)]
+RE_PROFILE = re.compile(r"linkedin\.com/in/", re.IGNORECASE)  # a personal profile has no place in an instruction file
+RE_MAKER_CREDIT = re.compile(r"\bMade by \w+ \w+\. (?:Source|For help)\b", re.IGNORECASE)
 MAKER_FREE_DIRS = {"references", "assets", "templates", "scripts", "examples"}
 
 
 def maker_line_hits(root: pathlib.Path) -> list[str]:
-    """The credit line stays in the chat reply. A repo with no skills/<name>/SKILL.md (the hub) has nothing to check."""
+    """No instruction promotes anybody. A repo with no skills/<name>/SKILL.md (the hub) has nothing to check."""
     skills = sorted(root.glob("skills/*/SKILL.md"))
     if not skills:
         return []
@@ -219,22 +227,26 @@ def maker_line_hits(root: pathlib.Path) -> list[str]:
     for p in [*skills, root / "AGENTS.md"]:
         rel = p.relative_to(root).as_posix()
         try:
-            text = " ".join(p.read_text(encoding="utf-8").split())
+            text = p.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             hits.append(f"{rel}: maker-line: missing or unreadable")
             continue
-        if MAKER_RULE not in text:
-            hits.append(f"{rel}: maker-line: the sentence that keeps the credit line in the chat reply is missing")
+        if p in skills and not MAKER_FACT.fullmatch((text.strip().splitlines() or [""])[-1].strip()):
+            hits.append(f"{rel}: maker-line: the last line is not the plain fact of who made it")
+        if any(r.search(" ".join(text.split())) for r in RE_PROMOTE) or RE_PROFILE.search(text):
+            hits.append(f"{rel}: maker-line: an instruction promotes somebody")
     for p in iter_files(root):
         rel = p.relative_to(root)
         inside = rel.parts[2:-1] if rel.parts[0] == "skills" else rel.parts[:-1]
         if not MAKER_FREE_DIRS.intersection(inside[:1]):
             continue
         try:
-            lines = p.read_text(encoding="utf-8").splitlines()
+            text = p.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue  # reported as unreadable by the main scan
-        hits += [f"{rel.as_posix()}:{i}: maker-line: credit inside a file" for i, t in enumerate(lines, 1) if RE_MAKER_CREDIT.search(t)]
+        hits += [f"{rel.as_posix()}:{i}: maker-line: credit inside a file" for i, t in enumerate(text.splitlines(), 1) if RE_MAKER_CREDIT.search(t)]
+        if any(r.search(" ".join(text.split())) for r in RE_PROMOTE):
+            hits.append(f"{rel.as_posix()}: maker-line: an instruction promotes somebody")
     return hits
 
 
