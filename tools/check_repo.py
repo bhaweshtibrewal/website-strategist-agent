@@ -109,7 +109,9 @@ RE_PHONE = re.compile(r"(?<![\w.#/:-])\+?\d[\d ()-]{8,}\d(?![\w.])")
 def looks_like_code(tok: str) -> bool:
     rest = tok[1:]
     # An id holds a digit, "_" or "-" (or it mixes cases). An all-caps word (DELIVERABLE) or a
-    # capitalised word (Development) is ordinary text.
+    # capitalised word (Development) is ordinary text, and so is an all-caps placeholder joined by "_" (DATA_NEEDED).
+    if re.fullmatch(r"[A-Z]+(?:_[A-Z]+)+", tok):
+        return False
     return bool(re.search(r"[0-9_-]", rest) or (re.search(r"[A-Z]", rest) and re.search(r"[a-z]", rest)))
 
 
