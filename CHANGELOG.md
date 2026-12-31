@@ -2,6 +2,12 @@
 
 All notable changes to Website Strategist Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Website Strategist: know which pages you need before you build". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: `rival_pages.py` opened every address in a rival's robots.txt and sitemaps, also a file on your computer and servers in your network. **It now opens only the hosts you name, with or without `www.`, and nothing in a private network.** A sitemap on another host, for example `blog.` or a file store, is a NOTE with its address: name that host yourself.

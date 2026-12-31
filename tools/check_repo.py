@@ -111,6 +111,8 @@ RE_PHONE = re.compile(r"(?<![\w.#/:-])\+?\d[\d ()-]{8,}\d(?![\w.])")
 
 
 def looks_like_code(tok: str) -> bool:
+    if tok in ("DuckDuckBot", "DerivedData"):  # a public crawler and a folder of Xcode
+        return False
     rest = tok[1:]
     # An id holds a digit, "_" or "-" (or it mixes cases). An all-caps word (DELIVERABLE) or a
     # capitalised word (Development) is ordinary text, and so is an all-caps placeholder joined by "_" (DATA_NEEDED).
