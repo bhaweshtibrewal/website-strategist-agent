@@ -19,27 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Website Strategist Agent** is a free, open-source AI agent skill. It plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Website Strategist Agent** is a free, open-source AI agent skill. It decides which pages a site needs, what each one is for and what the first screen says, from what your rivals really have and what your product really does. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**Which pages do you need? Count what your rivals built.** They publish it in their sitemaps:
-
-```text
-$ python3 rival_pages.py classkit.xml gymdesk-pro.xml rosterly.xml --mine mine.xml --date 2026-12-31
-With whom they compare themselves:
-  gymdeskpro.example: classkit
-  rosterly.example: classkit-alternative
-Where they added or changed pages in 90 days (by their own dates):
-  rosterly.example: free tools and templates 3, for whom 2, comparison 1
-Most of them have it and your sitemap does not:
-  pricing: 3 of 3, the smallest has 1 page(s)
-```
-
-Shortened, from the invented sitemaps in `examples/sitemaps/`. With real addresses it reads thousands of pages in seconds. Then you get
-one page of plan: six lines, a finished first screen, at most five pages with a reason each and a list of what waits. **It uses the
-network** for the addresses you name and opens only robots.txt and sitemaps. It does not see what stands on a page or whether that page
-brings anybody. A gap is a question, not an order.
 
 <h3>A headline a stranger can read</h3>
 
@@ -69,6 +51,24 @@ You agree who it is for, the problem and the proof first. The hero words come fr
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**Which pages do you need? Count what your rivals built.** They publish it in their sitemaps:
+
+```text
+$ python3 rival_pages.py classkit.xml gymdesk-pro.xml rosterly.xml --mine mine.xml --date 2026-12-31
+With whom they compare themselves:
+  gymdeskpro.example: classkit
+  rosterly.example: classkit-alternative
+Where they added or changed pages in 90 days (by their own dates):
+  rosterly.example: free tools and templates 3, for whom 2, comparison 1
+Most of them have it and your sitemap does not:
+  pricing: 3 of 3, the smallest has 1 page(s)
+```
+
+Shortened, from the invented sitemaps in `examples/sitemaps/`. With real addresses it reads thousands of pages in seconds. Then you get
+one page of plan: six lines, a finished first screen, at most five pages with a reason each and a list of what waits. **It uses the
+network** for the addresses you name and opens only robots.txt and sitemaps. It does not see what stands on a page or whether that page
+brings anybody. A gap is a question, not an order.
 
 1. **The count.** Kinds of pages per rival beside yours, whom they compare themselves with and where they are busy now.
 2. **One page of plan.** Six lines, first screen, five pages, what waits and what is open.
@@ -217,7 +217,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Website Strategist Agent?
 
-Website Strategist Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped.
+Website Strategist Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It decides which pages a site needs, what each one is for and what the first screen says, from what your rivals really have and what your product really does.
 
 ### Is Website Strategist Agent a Claude skill?
 
