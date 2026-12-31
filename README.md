@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Website Strategist Agent: Plans a website before anyone designs it. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Website Strategist Agent: Count the pages your rivals built, then get a one-page plan for your own site. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Website Strategist Agent: AI agent skill
 
-<h3>Plan the homepage so a stranger gets it in five seconds, before anyone designs it.</h3>
+<h3>Count the pages your rivals built, then get a one-page plan for your own site.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of site_plan_check.py: a plan with a hype word, a 14 word headline, a vague button and an unsourced comparison fails, then the fixed plan passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of rival_pages.py on three invented sitemaps: a table of which kinds of pages two rivals have and the small site does not." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>What most rivals have and you do not</h3>
+
+<img align="right" src="assets/row-1.svg" alt="What most rivals have and you do not: a captured run" width="470">
+
+A gap is a question, not an order. Each page in the plan needs a reason.
+
+<br clear="all">
+
+<h3>The first screen, finished</h3>
+
+<img align="right" src="assets/row-2.svg" alt="The first screen, finished: quoted from the worked example" width="470">
+
+You get the heading, the line below it and the button as text, not as a wish list.
+
+<br clear="all">
+
 <h3>A headline a stranger can read</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A headline a stranger can read: a captured run" width="470">
+<img align="right" src="assets/row-3.svg" alt="A headline a stranger can read: quoted from the worked example" width="470">
 
 The check fails a hero headline of ten words or more and a button that says learn more.
 
@@ -33,21 +49,13 @@ The check fails a hero headline of ten words or more and a button that says lear
 
 <h3>Comparisons that show their source</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Comparisons that show their source: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Comparisons that show their source: a captured run" width="470">
 
 Every claim about a rival needs a link to the rival's own page and the date you read it.
 
 <br clear="all">
 
-<h3>Six lines before any page</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Six lines before any page: quoted from the worked example" width="470">
-
-You agree who it is for, the problem and the proof first. The hero words come from them.
-
-<br clear="all">
-
-**What it won't do:** final marketing claims (use the [Product Marketing Manager Agent](https://github.com/bhaweshtibrewal/product-marketing-manager-agent)) or building the pages (use the [Website Frontend Engineer Agent](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent)).
+**What it won't do:** the wording of one homepage beside its rivals (use the [Homepage Messaging Strategist Agent](https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent)) or building the pages (use the [Website Frontend Engineer Agent](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -90,10 +98,10 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/website-strategist-agent
 cd website-strategist-agent/examples/sitemaps
-python3 ../../skills/website-strategist-agent/scripts/rival_pages.py classkit.xml gymdesk-pro.xml rosterly.xml --mine mine.xml --date 2026-12-31
-cd ..
-python3 ../skills/website-strategist-agent/scripts/site_plan_check.py plan-before.json
-python3 ../skills/website-strategist-agent/scripts/site_plan_check.py plan-after.json
+python3 ../../skills/website-strategist-agent/scripts/rival_pages.py classkit.xml gymdesk-pro.xml --mine mine.xml --date 2026-12-31 | sed -n 5,15p
+python3 ../../skills/website-strategist-agent/scripts/rival_pages.py classkit.xml gymdesk-pro.xml --mine mine.xml --date 2026-12-31 | grep 'of 2, the'
+cd "$(git rev-parse --show-toplevel)/examples"
+python3 ../skills/website-strategist-agent/scripts/site_plan_check.py plan-before.json | grep cell
 ```
 
 </details>
