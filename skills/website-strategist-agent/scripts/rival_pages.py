@@ -9,22 +9,29 @@ name. It opens no page. A saved sitemap works too. For each site it sorts the ad
 integrations, free tools ...), shows with whom they compare themselves and where they added pages in the last 90 days.
 
 The kinds come from words in the address, in English and the common ones of six more languages. What fits none is shown as "other"
-with its largest folders: read those. It does not see: pages that are not in a sitemap, what is written on them or whether they work.
+with its largest folders: read those. It opens only the hosts you name, with or without www: a sitemap on another host is a note
+with its address, name that host yourself. It does not see: pages that are not in a sitemap, what is written on them or whether they work.
 Exit 0: at least two rivals were read. Exit 2: fewer, so there is nothing to compare.
 """
 import argparse
 import collections
 import datetime
 import gzip
+import http.client
+import io
+import ipaddress
 import re
+import socket
 import sys
-import urllib.error
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import xml.parsers.expat
+import zlib
 
 UA = "rival-pages/1.0 (reads public sitemaps)"
-FILES, PAGES = 30, 60000
+FILES, PAGES, SIZE = 30, 60000, 60_000_000
 KINDS = [
     ("comparison", r"vs|versus|compare|comparisons?|alternatives?|alternativen?|vergleich|comparatif|comparativa|confronto|vergelijken", r".-(vs|versus)-.|.-alternatives?$|^alternatives?-to-."),
     ("pricing", r"pricing|prices?|plans|preise|tarife|tarifs?|prix|precios|prezzi|precos|prijzen", None),
@@ -48,30 +55,119 @@ class Unread(ValueError):
     pass
 
 
-def fetch(url):
-    ask = urllib.request.Request(url, headers={"User-Agent": UA})
+class Refused(ValueError):
+    """An address this script does not open or an answer it does not read."""
+
+
+def _host(url):
+    """(host without www., port). Refuses what is no plain http or https address."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme not in ("http", "https") or not re.fullmatch(r"[\w.:\[\]-]+", parts.netloc) or re.search(r"[\x00-\x20\x7f\\]", url):
+        raise Refused(f"not opened, no plain http or https address: {url[:200]!r}")
+    name = (parts.hostname or "").rstrip(".").removeprefix("www.")
+    return (name if name.isascii() else name.encode("idna").decode()), parts.port or (443 if parts.scheme == "https" else 80)
+
+
+def _public(address, *rest):
+    """Connect to a name, but only when every address behind it is public. It connects to the address it has checked."""
+    found = [i[4][0] for i in socket.getaddrinfo(*address, type=socket.SOCK_STREAM)]
+    for ip in found:
+        ip = ipaddress.ip_address(ip.split("%")[0])
+        if not (getattr(ip, "ipv4_mapped", None) or ip).is_global:
+            raise Refused(f"not opened, {address[0]} leads into a private network")
+    for n, ip in enumerate(found, 1):
+        try:
+            return socket.create_connection((ip, address[1]), *rest)
+        except OSError:
+            if n == len(found):
+                raise
+
+
+class _Door(urllib.request.HTTPSHandler):
+    local = False
+
+    def _go(self, kind, req, **more):
+        def made(host, **kw):
+            conn = kind(host, **kw)
+            if not self.local and req.host == urllib.parse.urlsplit(req.full_url).netloc:  # through a proxy the proxy looks up the name
+                conn._create_connection = _public
+            return conn
+        return self.do_open(made, req, **more)
+
+    def http_open(self, req):
+        return self._go(http.client.HTTPConnection, req)
+
+    def https_open(self, req):
+        return self._go(http.client.HTTPSConnection, req, context=self._context)
+
+    http_request = urllib.request.HTTPSHandler.https_request
+
+
+def safe_get(url, named, agent, timeout=20, limit=50_000_000, hops=5):
+    """(status, headers, body) of an address that a page, a robots.txt or a sitemap gave us. Only http and https and only the host the user
+    named, with or without www., checked again after each redirect. Nothing in a private network, unless the user typed localhost
+    or a number himself. At most limit bytes and 2 minutes. hops=0 gives a redirect back instead of following it."""
+    home, port = _host(named)
+    door, opener, end = _Door(), urllib.request.OpenerDirector(), time.monotonic() + 120
+    door.local = home == "localhost" or home.replace(".", "").isdigit() or ":" in home
+    opener.add_handler(urllib.request.ProxyHandler())
+    opener.add_handler(door)
+    for _ in range(hops + 1):
+        host, at = _host(url)
+        if host != home or at not in ((port,) if door.local else (port, 80, 443)):
+            raise Refused(f"not opened, it is on another host than {home}: {url[:200]!r}")
+        with opener.open(urllib.request.Request(url, headers={"User-Agent": agent}), timeout=timeout) as r:
+            if hops and r.status in (301, 302, 303, 307, 308) and r.headers.get("location"):
+                url = urllib.parse.urljoin(url, r.headers["location"])
+                continue
+            parts, size = [], 0
+            while chunk := r.read1(65536):
+                parts.append(chunk)
+                size += len(chunk)
+                if size > limit or time.monotonic() > end:
+                    raise Refused(f"not read, larger than {limit // 1_000_000} MB" if size > limit else "not read, it took longer than 2 minutes")
+            if r.length:
+                raise Refused("not read, the answer broke off")
+            return r.status, r.headers, b"".join(parts)
+    raise Refused("not opened, too many redirects")
+
+
+def clean(text):
+    """Text from a page as one line without hidden characters or terminal codes, so it cannot write lines of its own."""
+    return "".join(c for c in " ".join((text or "").split()) if c.isprintable())
+
+
+def fetch(url, named):
     try:
-        with urllib.request.urlopen(ask, timeout=20) as answer:
-            raw = answer.read(60_000_000)
-    except urllib.error.HTTPError as err:
-        raise Unread(f"answers {err.code}") from None
-    except (OSError, ValueError) as err:
+        status, _, raw = safe_get(url, named, UA, limit=SIZE)
+    except Refused as err:
+        raise Unread(clean(str(err))) from None
+    except (OSError, ValueError, http.client.HTTPException) as err:
         raise Unread(f"not reached ({type(err).__name__})") from None
+    if status != 200:
+        raise Unread(f"answers {status}")
     if raw[:2] == b"\x1f\x8b":
         try:
-            raw = gzip.decompress(raw)
-        except (OSError, EOFError):
+            raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read(SIZE + 1)
+        except (OSError, EOFError, zlib.error):
             raise Unread("a damaged gzip file") from None
+        if len(raw) > SIZE:
+            raise Unread(f"not read, larger than {SIZE // 1_000_000} MB when unpacked")
     return raw
 
 
 def parse(raw):
     """(addresses of further sitemaps, [(page, day or None)])"""
-    if b"<!ENTITY" in raw[:5000]:
+    def entity(*_):
         raise Unread("a file with entities, not read for safety")
+    first = xml.parsers.expat.ParserCreate()  # the XML reader itself says it, in every encoding and wherever it stands
+    first.EntityDeclHandler = entity
     try:
+        first.Parse(raw.strip(), True)
         root = ET.fromstring(raw.strip())
-    except ET.ParseError:
+    except (ET.ParseError, xml.parsers.expat.ExpatError, LookupError, ValueError) as err:
+        if isinstance(err, Unread):
+            raise
         raise Unread("not a sitemap (no valid XML)") from None
     more, pages = [], []
     for entry in root:
@@ -79,7 +175,7 @@ def parse(raw):
         for el in entry:
             tag = el.tag.rsplit("}", 1)[-1].lower()
             if tag == "loc" and el.text:
-                loc = el.text.strip()
+                loc = clean(el.text)
             elif tag == "lastmod" and el.text:
                 day = el.text.strip()[:10]
         if loc:
@@ -101,8 +197,8 @@ def site(where):
     parts = urllib.parse.urlsplit(where)
     base, notes, queue = f"{parts.scheme}://{parts.netloc}", [], []
     try:
-        robots = fetch(base + "/robots.txt").decode("utf-8", "replace")
-        queue = [urllib.parse.urljoin(base, m.strip()) for m in re.findall(r"(?im)^\s*sitemap\s*:\s*(\S+)", robots)]
+        robots = fetch(base + "/robots.txt", where)[:2_000_000].decode("utf-8", "replace")
+        queue = [urllib.parse.urljoin(base, m.strip()) for m in re.findall(r"(?im)^[ \t]*sitemap[ \t]*:[ \t]*(\S+)", robots)]
     except Unread:
         pass
     queue, seen, pages, wrong = queue or [base + "/sitemap.xml"], set(), [], []
@@ -112,7 +208,7 @@ def site(where):
             continue
         seen.add(one)
         try:
-            more, found = parse(fetch(one))
+            more, found = parse(fetch(one, where))
         except Unread as err:
             wrong.append(str(err))
             continue

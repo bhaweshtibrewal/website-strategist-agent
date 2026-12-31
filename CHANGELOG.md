@@ -2,6 +2,12 @@
 
 All notable changes to Website Strategist Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: `rival_pages.py` opened every address in a rival's robots.txt and sitemaps, also a file on your computer and servers in your network. **It now opens only the hosts you name, with or without `www.`, and nothing in a private network.** A sitemap on another host, for example `blog.` or a file store, is a NOTE with its address: name that host yourself.
+- Fixed: a small gzip file could fill the memory when it was unpacked. The limit is 60 MB.
+- Fixed: the test for XML entities read only the first 5,000 bytes. The XML reader now reports them wherever they stand.
+
 ## v0.5.0
 
 - New: `scripts/rival_pages.py` counts from public sitemaps which pages rivals have and you do not, whom they compare themselves with and where they add pages now. It uses the network for the addresses you name and opens no page. Tests and four invented sitemaps included.
