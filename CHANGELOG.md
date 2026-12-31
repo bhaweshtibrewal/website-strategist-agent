@@ -2,6 +2,14 @@
 
 All notable changes to Website Strategist Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/rival_pages.py` counts from public sitemaps which pages rivals have and you do not, whom they compare themselves with and where they add pages now. It uses the network for the addresses you name and opens no page. Tests and four invented sitemaps included.
+- New: a route for small sites in `references/small-site.md`: one page of plan with at most five pages, and what waits.
+- Fixed: the agent was told to write no first screen and to deliver one. It writes it itself now.
+- Fixed: `site_plan_check.py` could not read a plan saved with a byte order mark.
+- Removed: `references/expert-lens-audit.md`. The useful counts moved to `references/small-site.md`.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

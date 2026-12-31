@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/bhaweshtibrewal/website-strategist-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.4.0"
+version: "0.5.0"
 date-released: 2026-12-31
 keywords:
   - "AI website strategist"

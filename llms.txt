@@ -5,7 +5,7 @@
 Website Strategist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/website-strategist-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,6 +19,13 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [rival_pages.py](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/scripts/rival_pages.py): script the skill runs
+- [site_plan_check.py](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/scripts/site_plan_check.py): script the skill runs
+- [small-site.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/small-site.md): reference the skill loads on demand
+- [comparison-pages.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/comparison-pages.md): reference the skill loads on demand
+- [page-structure.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/page-structure.md): reference the skill loads on demand
+- [research-prompt.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/research-prompt.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 
