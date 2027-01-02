@@ -1,7 +1,7 @@
 {
   "name": "website-strategist-agent",
   "description": "Use when a site needs a plan before it is built: which pages a new or small product site needs and in which order, a homepage redesign, research on what rivals show, an audit because visitors cannot tell what you do, comparison pages against rivals, a site map and a spec for the builder or a check after launch. Counts from public sitemaps which pages your rivals have and you do not, whom they compare themselves with and where they add pages now, then writes one page of plan: six lines, the finished first screen, at most five pages with a reason each and what waits. Not for the wording of one homepage beside its rivals (use homepage-messaging-strategist-agent) or building the pages (use website-frontend-engineer-agent).",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
