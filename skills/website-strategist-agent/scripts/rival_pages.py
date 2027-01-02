@@ -246,6 +246,9 @@ def sort(pages, now):
         host = urllib.parse.urlsplit(url).netloc.split(".")[0]
         if bits and LANGUAGE.fullmatch(bits[0]):
             bits = bits[1:]
+        if bits:  # /pricing.html is /pricing and /index.html is the home page
+            bits[-1] = re.sub(r"\.(html?|php|aspx?)$", "", bits[-1], flags=re.I)
+            bits = bits[:-1] if bits[-1].lower() == "index" else bits
         path = "/".join(([host] if host in ("docs", "help", "support", "blog", "developers", "status", "trust") else []) + bits).lower()
         if path in seen:
             copies += 1
@@ -254,7 +257,7 @@ def sort(pages, now):
         k = kind(path)
         by[k] += 1
         if k == "comparison" and len(bits) > 0 and not re.fullmatch(KINDS[0][1], bits[-1].lower()):
-            against.append(re.sub(r"\.html?$", "", bits[-1]))
+            against.append(bits[-1])
         if k == "other":
             other[bits[0]] += 1
         try:

@@ -29,12 +29,12 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _words(text: str) -> list[str]:
-    return re.findall(r"[A-Za-z0-9#'][A-Za-z0-9#'\-]*", text or "")
+    return [w for w in re.split(r"[\s/\u2013\u2014\u2026]+", text or "") if any(c.isalnum() for c in w)]  # in any script
 
 
 def _has_phrase(text: str, phrase: str) -> bool:
-    pattern = r"(?<![A-Za-z0-9])" + re.escape(phrase.lower()) + r"(?![A-Za-z0-9])"
-    return re.search(pattern, (text or "").lower()) is not None
+    pattern = r"(?<![A-Za-z0-9])" + re.escape(phrase.lower().replace("\u2019", "'")) + r"(?![A-Za-z0-9])"
+    return re.search(pattern, (text or "").lower().replace("\u2019", "'")) is not None
 
 
 def _page_text(page: dict) -> str:
@@ -108,7 +108,7 @@ def check_plan(plan: dict) -> list[dict]:
             button = str(hero.get("button") or "").strip()
             if not button:
                 add(slug, "hero-button", "no main button")
-            elif button.lower() in VAGUE_BUTTONS:
+            elif re.sub(r"^\W+|\W+$", "", button.lower()) in VAGUE_BUTTONS:
                 add(slug, "hero-button", f"button '{button}' is vague; make the action the product")
 
         if ptype == "home":

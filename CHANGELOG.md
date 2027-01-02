@@ -2,6 +2,12 @@
 
 All notable changes to Website Strategist Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- `rival_pages.py` sorts `/pricing.html` and `/index.html` like `/pricing` and the home page. Before, a rival with such addresses seemed to have no price page.
+- `site_plan_check.py` counts the words of a headline in any script. Before, a Hindi headline had no words and "don’t" or "für" counted as two.
+- `site_plan_check.py` finds "Learn more →" and "world’s first" with a curly mark. Before, both passed.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

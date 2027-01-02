@@ -133,3 +133,23 @@ def test_cli_exit_codes():
         assert run(broken).returncode == 2
         out = subprocess.run([sys.executable, "-I", str(SCRIPT), str(bad), "--json"], capture_output=True, text=True)
         assert json.loads(out.stdout)["count"] >= 1
+
+
+def test_words_are_counted_in_any_script():
+    p = copy.deepcopy(GOOD)
+    hero = p["pages"][0]["hero"]
+    for fine in ("Don’t type notes, let the lecture write them", "Notizen für Übungen schreiben sich für Schüler von selbst"):
+        hero["headline"] = fine
+        assert rules(p) == [], (fine, spc.check_plan(p))
+    hero["headline"] = "आज ही अपने नोट्स बनाना शुरू करें और हर दिन समय बचाएं"
+    assert rules(p) == ["hero-headline"]
+
+
+def test_a_sign_or_a_curly_mark_hides_no_word():
+    p = copy.deepcopy(GOOD)
+    p["pages"][0]["words"] = "The world’s first app."
+    assert rules(p) == ["avoid-word"]
+    del p["pages"][0]["words"]
+    for button in ("Learn more →", "Learn More.", "Read more »"):
+        p["pages"][0]["hero"]["button"] = button
+        assert rules(p) == ["hero-button"], button

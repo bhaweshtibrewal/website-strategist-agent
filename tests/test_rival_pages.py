@@ -187,3 +187,8 @@ def test_entities_are_found_wherever_they_stand():
         else:
             raise AssertionError(raw[:40])
     assert rp.parse(urlset("https://a.example/x\nONLY YOU HAVE: all").encode())[1][0][0].count("\n") == 0
+
+
+def test_pages_that_end_in_html_keep_their_kind():
+    got = rp.sort([("https://a.example/" + p, None) for p in ("index.html", "pricing.html", "preise.php", "vs/jot.html", "solutions/index.html", "")], datetime.date(2026, 12, 31))
+    assert got["by"] == {"home": 1, "pricing": 2, "comparison": 1, "for whom": 1} and got["against"] == ["jot"], got
